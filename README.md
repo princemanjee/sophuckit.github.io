@@ -43,3 +43,19 @@ Instead of hard-coding everything into one giant HTML file, you can now manage d
 - **Global Content**: Edit files in `_data/` to update sections like "About" or "Sponsors" without touching any HTML.
 
 
+
+## Rebuild and publish by hand
+
+The live site is served from the `gh-pages` branch, which holds the built output. Nothing is built by GitHub Actions: the workflow `jekyll-gh-pages.yml` is kept in the repo but disabled, so a push to `main` does not change the live site. To publish a change:
+
+1.  Build `main` with the Gemfile in this repo (Ruby 3.3 with Bundler, or the `ruby:3.3` container image; run any container on the Mac):
+
+        bundle install
+        JEKYLL_ENV=production PAGES_REPO_NWO=princemanjee/sophuckit.github.io bundle exec jekyll build
+
+    `PAGES_REPO_NWO` is needed because the layout reads the repository description.
+2.  Replace the contents of the `gh-pages` branch with the contents of `_site/`, leaving out `Gemfile.lock`, and keep an empty `.nojekyll` file at the top so GitHub serves the files as they are.
+3.  Commit and push `gh-pages`. The live site updates a minute or two later.
+4.  Push `main` so the source matches what is published.
+
+GitHub Pages settings for this repo: source is the `gh-pages` branch, folder `/`. The address `cv.princerehman.com` comes from the account's main Pages site, so this repo needs no `CNAME` file.
