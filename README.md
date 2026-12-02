@@ -55,7 +55,7 @@ The live site is served from the `gh-pages` branch, which holds the built output
 
     `PAGES_REPO_NWO` is needed because the layout reads the repository description.
 2.  Replace the contents of the `gh-pages` branch with the contents of `_site/`, leaving out `Gemfile.lock`, and keep an empty `.nojekyll` file at the top so GitHub serves the files as they are.
-3.  Commit and push `gh-pages`. The live site updates a minute or two later.
+3.  Commit and push `gh-pages`. The live site updates a minute or two later. GitHub runs its own "pages build and deployment" step for that push; it only copies the files and builds nothing.
 4.  Push `main` so the source matches what is published.
 
 GitHub Pages settings for this repo: source is the `gh-pages` branch, folder `/`. The address `cv.princerehman.com` comes from the account's main Pages site, so this repo needs no `CNAME` file.
